@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container">
+  <section class="hero">
+    <h1>Turn your dreams into<br><span class="gold-text">a concrete study plan</span></h1>
+    <p class="tagline">
+      Describe the future you want — the job, the skills, the life.
+      Golden Path translates it into actual Metropolia courses, in the right
+      order, ready to enroll in.
+    </p>
+  </section>
+
+  <section class="dream-card" aria-label="Describe your dream">
+    <label for="dream">Describe your dream future — jobs, skills, life goals, anything.</label>
+    <textarea id="dream" rows="5" maxlength="4000"
+      placeholder="e.g. I want to build my own AI startup that helps doctors monitor patients remotely. I love machine learning and health data, and I'd rather work in a small team than a big corporation."></textarea>
+
+    <div class="examples" id="examples">
+      <span class="examples-label">Try a dream:</span>
+      <button class="chip" data-dream="I dream of founding an AI startup that helps doctors monitor patients remotely. I am fascinated by machine learning, health data and entrepreneurship.">AI health startup</button>
+      <button class="chip" data-dream="I want to become an ethical hacker protecting hospitals and banks from cyberattacks. Security has always fascinated me.">Ethical hacker</button>
+      <button class="chip" data-dream="I want to build beautiful web apps and eventually work as a freelance designer-developer with my own clients.">Freelance web designer</button>
+      <button class="chip" data-dream="Robots and smart homes fascinate me. I would love to make everyday life easier with automation and IoT.">Robotics and smart homes</button>
+    </div>
+
+    <div class="options-row">
+      <div class="option">
+        <label for="year">Current year of study</label>
+        <select id="year">
+          <option value="1">Year 1</option>
+          <option value="2" selected>Year 2</option>
+          <option value="3">Year 3</option>
+          <option value="4">Year 4</option>
+        </select>
+      </div>
+      <div class="option">
+        <label for="credits">ECTS completed (optional)</label>
+        <input id="credits" type="number" min="0" max="240" placeholder="e.g. 60">
+      </div>
+    </div>
+
+    <button id="find-path" class="cta">Find my golden path</button>
+    <p class="privacy-note">Your text goes only to the plan engine — nothing is stored.</p>
+  </section>
+
+  <section id="results" class="results" hidden></section>
+</main>
+{% endblock %}

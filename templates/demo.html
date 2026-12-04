@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Golden Path — demo plan{% endblock %}
+
+{% block content %}
+<main class="container">
+  <p class="demo-note">
+    This is a server-rendered <strong>example plan</strong> (great for sharing
+    and screenshots). The interactive version lives at
+    <a href="/">the front page</a>.
+  </p>
+
+  <section class="results" id="results">
+    <section class="summary-card">
+      <p class="summary">{{ plan.dream_summary }}</p>
+      <div class="goal-chips">
+        {% for g in plan.goals %}
+        <span class="chip gold">{{ g.label }}{% if g.source %} <em>· from {{ g.source }}</em>{% endif %}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if plan.tracks %}
+    <section class="tracks" aria-label="Best-fitting programs">
+      <h2>Best-fitting Metropolia programs</h2>
+      {% for t in plan.tracks %}
+      <div class="track">
+        <div class="track-head"><span class="track-name">{{ t.name }}</span><span class="track-fit">{{ t.fit }}%</span></div>
+        <div class="bar"><span style="width: {{ t.fit }}%"></span></div>
+        {% if t.why %}<p class="why">{{ t.why }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="path-section" aria-label="Your golden path">
+      <h2>Your golden path</h2>
+      <div class="path">
+        {% for sem in plan.semesters %}
+        <div class="segment">
+          <div class="node"><span class="dot"></span>
+            <div class="node-info">
+              <h3>{{ sem.period }}</h3>
+              {% if sem.focus %}<p class="focus">{{ sem.focus }}</p>{% endif %}
+            </div>
+          </div>
+          <div class="cards">
+            {% for cid in sem.courses %}
+              {% for c in plan.courses if c.id == cid %}
+              <article class="course prio-{{ c.priority }}">
+                <div class="course-head">
+                  <div class="course-title"><span class="code">{{ c.id }}</span>{{ c.name }}</div>
+                  <span class="match-pill">{{ c.match }}% match</span>
+                </div>
+                <div class="meta-row">
+                  <span class="badge prio{% if c.priority == 'stretch' %} outline{% endif %}">{{ c.priority }}</span>
+                  <span class="badge">{{ c.ects }} ECTS</span>
+                  <span class="badge">catalog: {{ c.period }}</span>
+                </div>
+                <p class="reason">{{ c.reason }}</p>
+                {% if c.why_now %}<p class="why-now">{{ c.why_now }}</p>{% endif %}
+              </article>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if plan.gaps %}
+    <section class="gaps" aria-label="Gaps">
+      <h2>What this catalog cannot give you (yet)</h2>
+      <ul>
+        {% for g in plan.gaps %}<li>{{ g }}</li>{% endfor %}
+      </ul>
+      <p class="fineprint">Honesty over flattery: a good plan names its blind spots.
+        Ask your tutor about minors, exchange studies and project courses.</p>
+    </section>
+    {% endif %}
+
+    {% if plan.careers %}
+    <section class="careers" aria-label="Career paths">
+      <h2>Where this path can lead</h2>
+      <div class="career-grid">
+        {% for c in plan.careers %}
+        <div class="career"><h3>{{ c.title }}</h3><p>{{ c.path }}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="kit" aria-label="Enrollment kit">
+      <h2>Enrollment kit</h2>
+      <p class="kit-lede">Take these to Peppi. Check them off as you enroll:</p>
+      <ul class="kit-list">
+        {% for c in plan.courses %}
+        <li>
+          <label>
+            <input type="checkbox" class="kit-check">
+            <span class="code">{{ c.id }}</span>
+            <span class="kit-name">{{ c.name }}</span>
+            <span class="kit-when">{{ c.period }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="kit-actions">
+        <button class="btn" id="copy-codes">Copy course codes</button>
+        <button class="btn" id="download-ics">Download .ics calendar</button>
+        <button class="btn" id="download-json">Download plan.json</button>
+      </div>
+      <p class="fineprint">Always confirm your plan with your tutor before enrolling.</p>
+    </section>
+
+    <p class="engine-note">
+      Planned with <strong>{{ plan.model if plan.engine == 'llm' else 'the offline matching engine' }}</strong>
+      in {{ (plan.elapsed_ms / 1000)|round(1) }} s
+      · catalog: {{ plan.catalog_size }} courses (sample snapshot)
+    </p>
+  </section>
+</main>
+<script type="application/json" id="plan-data">{{ plan|tojson }}</script>
+{% endblock %}

@@ -1,0 +1,362 @@
+{
+  "updated": "2026-12",
+  "note": "Sample snapshot for the Golden Path demo. Names and periods are modelled on Metropolia's public curricula but are not an official Peppi export. Swap this file with a real course feed and the app keeps working unchanged.",
+  "programs": [
+    "Information Technology",
+    "Business Informatics",
+    "Health Technology",
+    "Interdisciplinary"
+  ],
+  "courses": [
+    {
+      "id": "IT-1001",
+      "name": "Object-Oriented Programming with Python",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Autumn",
+      "prereqs": [],
+      "tags": ["python", "programming", "oop", "problem-solving", "software"],
+      "outcome": "Design and implement clean, tested Python programs and think in objects."
+    },
+    {
+      "id": "IT-1002",
+      "name": "Web Development Fundamentals",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Autumn",
+      "prereqs": [],
+      "tags": ["html", "css", "javascript", "web", "frontend", "ui"],
+      "outcome": "Build and publish responsive websites from scratch with modern HTML, CSS and JavaScript."
+    },
+    {
+      "id": "IT-1003",
+      "name": "Data Management and Databases",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Spring",
+      "prereqs": [],
+      "tags": ["sql", "databases", "data", "modelling", "backend"],
+      "outcome": "Model real-world data and query it fluently with SQL."
+    },
+    {
+      "id": "IT-1004",
+      "name": "Introduction to Artificial Intelligence",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Spring",
+      "prereqs": [],
+      "tags": ["ai", "machine-learning", "ethics", "data", "future-skills"],
+      "outcome": "Understand what AI can and cannot do, and train your first simple models."
+    },
+    {
+      "id": "IT-1005",
+      "name": "Operating Systems and Linux Fundamentals",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Spring",
+      "prereqs": [],
+      "tags": ["linux", "unix", "shell", "systems", "command-line", "servers"],
+      "outcome": "Work confidently on the Linux command line and understand how computers really run your code."
+    },
+    {
+      "id": "IT-1006",
+      "name": "Mathematics and Statistics for AI",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y1 Spring",
+      "prereqs": [],
+      "tags": ["mathematics", "statistics", "linear-algebra", "probability", "ai", "data"],
+      "outcome": "Learn the linear algebra, probability and statistics behind every model you will train."
+    },
+    {
+      "id": "IT-2001",
+      "name": "Data Structures and Algorithms",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Autumn",
+      "prereqs": ["IT-1001"],
+      "tags": ["algorithms", "performance", "complexity", "problem-solving", "python"],
+      "outcome": "Choose the right data structures and write efficient, interview-ready code."
+    },
+    {
+      "id": "IT-2002",
+      "name": "Web Server Programming",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Autumn",
+      "prereqs": ["IT-1002", "IT-1003"],
+      "tags": ["flask", "node", "rest", "api", "backend", "http", "server", "javascript"],
+      "outcome": "Design and build REST APIs and full-stack web services."
+    },
+    {
+      "id": "IT-2003",
+      "name": "Software Engineering Practices",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Autumn",
+      "prereqs": ["IT-1001"],
+      "tags": ["git", "agile", "testing", "teamwork", "documentation", "ci"],
+      "outcome": "Work like a professional team: Git workflows, agile sprints and automated tests."
+    },
+    {
+      "id": "IT-2004",
+      "name": "Machine Learning Foundations",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Spring",
+      "prereqs": ["IT-1004"],
+      "tags": ["machine-learning", "scikit-learn", "statistics", "prediction", "data", "python"],
+      "outcome": "Train, evaluate and deploy classic machine-learning models on real datasets."
+    },
+    {
+      "id": "IT-2005",
+      "name": "Human-Computer Interaction and UX Design",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Spring",
+      "prereqs": [],
+      "tags": ["ux", "design", "usability", "accessibility", "research", "frontend"],
+      "outcome": "Design interfaces people actually enjoy using."
+    },
+    {
+      "id": "IT-2006",
+      "name": "Mobile Application Development",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Spring",
+      "prereqs": ["IT-1002"],
+      "tags": ["mobile", "android", "ios", "react-native", "apps", "javascript", "ui"],
+      "outcome": "Ship cross-platform mobile apps end to end."
+    },
+    {
+      "id": "IT-2007",
+      "name": "Computer Networks",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y2 Autumn",
+      "prereqs": [],
+      "tags": ["networks", "tcp-ip", "protocols", "infrastructure", "security", "cloud"],
+      "outcome": "Understand how the internet moves your data and how to keep networks healthy."
+    },
+    {
+      "id": "IT-3001",
+      "name": "Deep Learning and Neural Networks",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Autumn",
+      "prereqs": ["IT-2004"],
+      "tags": ["neural-networks", "pytorch", "deep-learning", "computer-vision", "nlp", "machine-learning"],
+      "outcome": "Build and train neural networks for vision and language tasks."
+    },
+    {
+      "id": "IT-3002",
+      "name": "Generative AI and LLM Applications",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Autumn",
+      "prereqs": ["IT-2004"],
+      "tags": ["llm", "genai", "rag", "agents", "prompt-engineering", "api", "chatbots"],
+      "outcome": "Build production apps on top of large language models: RAG pipelines, agents and evals."
+    },
+    {
+      "id": "IT-3003",
+      "name": "Cloud and DevOps Engineering",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Autumn",
+      "prereqs": ["IT-1005"],
+      "tags": ["docker", "kubernetes", "ci-cd", "aws", "devops", "linux", "automation", "infrastructure"],
+      "outcome": "Automate deployments with containers, pipelines and cloud services."
+    },
+    {
+      "id": "IT-3004",
+      "name": "Cybersecurity Fundamentals",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Autumn",
+      "prereqs": ["IT-2007"],
+      "tags": ["security", "cryptography", "threats", "defense", "privacy"],
+      "outcome": "Threat-model systems and design defenses that hold."
+    },
+    {
+      "id": "IT-3005",
+      "name": "Embedded Systems and IoT",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Autumn",
+      "prereqs": [],
+      "tags": ["embedded", "c", "microcontrollers", "iot", "sensors", "hardware", "automation"],
+      "outcome": "Program tiny computers that run the physical world."
+    },
+    {
+      "id": "IT-3006",
+      "name": "Game Development",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Spring",
+      "prereqs": ["IT-1002"],
+      "tags": ["games", "unity", "3d", "graphics", "csharp", "storytelling", "physics"],
+      "outcome": "Build a playable game with Unity, from mechanic design to release."
+    },
+    {
+      "id": "IT-3007",
+      "name": "Big Data and Data Engineering",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Spring",
+      "prereqs": ["IT-1003"],
+      "tags": ["spark", "data-pipelines", "etl", "analytics", "data-engineering", "cloud"],
+      "outcome": "Move and transform data at scale, from raw sources to dashboards."
+    },
+    {
+      "id": "IT-3008",
+      "name": "Advanced Web Technologies",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Spring",
+      "prereqs": ["IT-2002"],
+      "tags": ["react", "spa", "typescript", "graphql", "performance", "frontend", "web"],
+      "outcome": "Build large single-page apps that stay fast under real load."
+    },
+    {
+      "id": "IT-3009",
+      "name": "Ethical Hacking and Security Testing",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Spring",
+      "prereqs": ["IT-3004"],
+      "tags": ["pentesting", "hacking", "owasp", "security-testing", "red-team", "security"],
+      "outcome": "Break systems legally to make them stronger."
+    },
+    {
+      "id": "IT-3010",
+      "name": "Autonomous Robotics",
+      "program": "Information Technology",
+      "ects": 5,
+      "period": "Y3 Spring",
+      "prereqs": ["IT-3005"],
+      "tags": ["robotics", "ros", "sensors", "control", "automation", "ai", "iot"],
+      "outcome": "Make robots perceive, plan and move on their own."
+    },
+    {
+      "id": "IT-4001",
+      "name": "Applied AI Project",
+      "program": "Information Technology",
+      "ects": 10,
+      "period": "Y4 Autumn",
+      "prereqs": ["IT-3002"],
+      "tags": ["project", "ai", "teamwork", "portfolio", "real-world", "genai", "machine-learning"],
+      "outcome": "Solve a real industry problem with AI and ship a portfolio-grade solution."
+    },
+    {
+      "id": "IT-4002",
+      "name": "Software Startup Project",
+      "program": "Information Technology",
+      "ects": 10,
+      "period": "Y4 Autumn",
+      "prereqs": [],
+      "tags": ["startup", "product", "mvp", "pitch", "business", "entrepreneurship", "teamwork"],
+      "outcome": "Go from idea to a demo-day ready MVP with your own team."
+    },
+    {
+      "id": "IT-4003",
+      "name": "Bachelor's Thesis",
+      "program": "Information Technology",
+      "ects": 15,
+      "period": "Y4 Spring",
+      "prereqs": [],
+      "tags": ["research", "thesis", "writing", "deep-dive", "specialist"],
+      "outcome": "Prove your expertise in a topic you care about."
+    },
+    {
+      "id": "BI-2001",
+      "name": "Digital Business and Entrepreneurship",
+      "program": "Business Informatics",
+      "ects": 5,
+      "period": "Y2+ Any",
+      "prereqs": [],
+      "tags": ["startup", "business", "entrepreneurship", "strategy", "finance", "product"],
+      "outcome": "Business models, funding and go-to-market for digital products."
+    },
+    {
+      "id": "BI-2002",
+      "name": "Service Design and Product Management",
+      "program": "Business Informatics",
+      "ects": 5,
+      "period": "Y2+ Any",
+      "prereqs": [],
+      "tags": ["product", "design", "customers", "roadmap", "ux", "agile", "service"],
+      "outcome": "Discover what customers need and design services around it."
+    },
+    {
+      "id": "BI-3001",
+      "name": "Data-Driven Business and Analytics",
+      "program": "Business Informatics",
+      "ects": 5,
+      "period": "Y3+ Any",
+      "prereqs": [],
+      "tags": ["analytics", "kpis", "dashboards", "decision-making", "data", "business"],
+      "outcome": "Turn business questions into data analyses leaders act on."
+    },
+    {
+      "id": "BI-3002",
+      "name": "Digital Marketing and Growth",
+      "program": "Business Informatics",
+      "ects": 5,
+      "period": "Y3+ Any",
+      "prereqs": [],
+      "tags": ["marketing", "growth", "seo", "brand", "content", "startup"],
+      "outcome": "Grow a product with measurable digital marketing."
+    },
+    {
+      "id": "HT-3001",
+      "name": "Health Data and Assistive Technology",
+      "program": "Health Technology",
+      "ects": 5,
+      "period": "Y3+ Any",
+      "prereqs": [],
+      "tags": ["health", "medical", "privacy", "wearables", "data", "wellbeing", "iot"],
+      "outcome": "Build health-tech prototypes and handle health data responsibly."
+    },
+    {
+      "id": "GH-1001",
+      "name": "Finnish for Working Life",
+      "program": "Interdisciplinary",
+      "ects": 5,
+      "period": "Y1+ Any",
+      "prereqs": [],
+      "tags": ["finnish", "language", "working-life", "culture", "communication"],
+      "outcome": "Survive and thrive in Finnish work life with practical language skills."
+    },
+    {
+      "id": "GH-2001",
+      "name": "Sustainability in Tech",
+      "program": "Interdisciplinary",
+      "ects": 5,
+      "period": "Y2+ Any",
+      "prereqs": [],
+      "tags": ["sustainability", "ethics", "green-it", "responsibility", "climate"],
+      "outcome": "Build technology that does not cost the planet."
+    },
+    {
+      "id": "GH-3001",
+      "name": "Industry Innovation Project",
+      "program": "Interdisciplinary",
+      "ects": 10,
+      "period": "Y3+ Any",
+      "prereqs": [],
+      "tags": ["project", "industry", "networking", "teamwork", "real-world"],
+      "outcome": "Deliver a real project for a real partner company."
+    },
+    {
+      "id": "GH-3002",
+      "name": "Career Design and Personal Branding",
+      "program": "Interdisciplinary",
+      "ects": 2,
+      "period": "Y1+ Any",
+      "prereqs": [],
+      "tags": ["career", "portfolio", "cv", "branding", "networking", "future-work"],
+      "outcome": "Design your career deliberately and present yourself online."
+    }
+  ]
+}

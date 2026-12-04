@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Golden Path{% endblock %}</title>
+  <meta name="description" content="Turn your dream future into a concrete Metropolia study plan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 40 C 20 40 16 24 28 24 C 40 24 36 10 42 10' stroke='%23f2c14e' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='10' r='4' fill='%23f2c14e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+        <path d="M8 40 C 20 40 16 24 28 24 C 40 24 36 10 42 10"
+              stroke="url(#gold)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#b8860b"/><stop offset="1" stop-color="#ffe9a8"/>
+        </linearGradient></defs>
+        <circle cx="42" cy="10" r="4" fill="#f2c14e"/>
+      </svg>
+      <span>Golden&nbsp;Path</span>
+    </a>
+    <span class="engine-badge" id="engine-badge">
+      {% if meta.engine == 'llm' %}AI engine: {{ meta.model }} · {{ meta.provider }}
+      {% else %}offline engine (no API key set)
+      {% endif %}
+    </span>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <p>Golden Path · a Metropolia student-coder application demo.</p>
+    <p class="fineprint">
+      The course catalog is a sample snapshot, not an official Peppi export.
+      AI-generated plans are a starting point — always confirm your choices
+      in Peppi and with your tutor.
+    </p>
+  </footer>
+
+  <script type="application/json" id="page-meta">{{ meta|tojson }}</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
