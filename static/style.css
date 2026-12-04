@@ -411,15 +411,8 @@ h2 {
 
 .demo-note a { color: var(--gold-bright); }
 
-/* reveal animation */
-.segment, .summary-card, .tracks, .gaps, .careers, .kit {
-  animation: rise 0.45s ease both;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
+/* Note: no reveal-on-load animations on content sections - content must be
+   visible in screenshots, print and reduced-motion contexts from frame one. */
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -257,6 +257,26 @@ def api_plan():
     return jsonify(build_plan(dream, year, credits))
 
 
+# ---------------------------------------------------------------------------
+# Demo cache: /demo runs the full pipeline on every visit, which would mean
+# one LLM call per page load - and a fresh, different plan every screenshot.
+# A tiny TTL cache keeps shared links and screenshots stable for 10 minutes.
+
+DEMO_TTL_SECONDS = 600
+_demo_cache = {}  # (dream, year) -> (expires_at, plan)
+
+
+def demo_plan(dream, year):
+    key = (dream, year)
+    now = time.time()
+    hit = _demo_cache.get(key)
+    if hit and hit[0] > now:
+        return hit[1]
+    plan = build_plan(dream, year)
+    _demo_cache[key] = (now + DEMO_TTL_SECONDS, plan)
+    return plan
+
+
 @app.get("/demo")
 def demo():
     """Server-rendered example plan - linkable, screenshottable, no JS."""
@@ -265,7 +285,7 @@ def demo():
     year = max(1, min(4, year))
     return render_template(
         "demo.html",
-        plan=build_plan(dream, year),
+        plan=demo_plan(dream, year),
         meta=engine_meta(),
     )
 
