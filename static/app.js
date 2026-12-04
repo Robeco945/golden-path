@@ -82,13 +82,12 @@ function renderPath(plan) {
   const path = el("div", "path");
   for (const semester of plan.semesters || []) {
     const segment = el("div", "segment");
-    const node = el("div", "node");
-    node.appendChild(el("span", "dot"));
+    segment.appendChild(el("span", "dot"));
+
     const info = el("div", "node-info");
     info.appendChild(el("h3", null, esc(semester.period)));
     if (semester.focus) info.appendChild(el("p", "focus", esc(semester.focus)));
-    node.appendChild(info);
-    segment.appendChild(node);
+    segment.appendChild(info);
 
     const cards = el("div", "cards");
     const byId = {};
@@ -162,9 +161,13 @@ function renderEngineNote(plan) {
     ? plan.model
     : "the offline matching engine";
   const seconds = ((plan.elapsed_ms || 0) / 1000).toFixed(1);
+  const label = (plan.input && plan.input.language_label)
+    || "courses in any language";
+  const eligible = plan.eligible_size || plan.catalog_size;
   return el("p", "engine-note",
     `Planned with <strong>${esc(engineName)}</strong> in ${esc(seconds)} s` +
-    ` · catalog: ${esc(plan.catalog_size)} courses (sample snapshot)`);
+    ` · ${esc(label)}` +
+    ` · catalog: ${esc(eligible)}/${esc(plan.catalog_size)} courses (sample snapshot)`);
 }
 
 function renderPlan(plan) {
@@ -272,6 +275,7 @@ function initInteractive() {
   const dreamInput = document.getElementById("dream");
   const yearInput = document.getElementById("year");
   const creditsInput = document.getElementById("credits");
+  const languageInput = document.getElementById("language");
 
   for (const chip of document.querySelectorAll(".chip[data-dream]")) {
     chip.addEventListener("click", () => {
@@ -304,6 +308,7 @@ function initInteractive() {
           dream,
           year: yearInput.value,
           credits: creditsInput.value || null,
+          language: languageInput ? languageInput.value : "any",
         }),
       });
       const data = await response.json();

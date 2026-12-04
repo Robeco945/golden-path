@@ -273,9 +273,18 @@ h2 {
   border-radius: 2px;
 }
 
-.segment { display: grid; grid-template-columns: 34px 1fr; gap: 14px; margin-bottom: 26px; }
+/* the golden path: rail + dot column, header row, cards row */
+.segment {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 14px;
+  row-gap: 12px;
+  margin-bottom: 26px;
+}
 
 .dot {
+  grid-column: 1;
+  grid-row: 1;
   width: 15px; height: 15px;
   margin-top: 8px;
   margin-left: 2px;
@@ -285,10 +294,11 @@ h2 {
   z-index: 1;
 }
 
+.node-info { grid-column: 2; grid-row: 1; }
 .node-info h3 { margin: 0; color: var(--gold-bright); font-size: 1.05rem; }
 .focus { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
 
-.cards { display: grid; gap: 12px; margin-top: 12px; }
+.cards { grid-column: 2; display: grid; gap: 12px; margin-top: 4px; }
 
 .course {
   background: var(--panel-soft);
@@ -422,6 +432,6 @@ h2 {
   .hero { padding-top: 40px; }
   .dream-card { padding: 18px; }
   .engine-badge { display: none; }
-  .segment { grid-template-columns: 26px 1fr; gap: 10px; }
+  .segment { grid-template-columns: 26px 1fr; column-gap: 10px; }
   .course-head { flex-direction: column; gap: 4px; }
 }

@@ -319,6 +319,13 @@ def expand_dream(dream):
 # ---------------------------------------------------------------------------
 # Scoring
 
+def language_ok(course, preference):
+    """Can this student attend this course? (preference: any|en|fi)"""
+    if preference == "any":
+        return True
+    return preference in course.get("language", "en")
+
+
 def course_terms(course):
     """The searchable terms of a course: words + atomic tags + tag parts."""
     words = TOKEN_RE.findall(
@@ -440,9 +447,9 @@ def assign_semesters(ranked_ids, start_year, catalog_by_id, max_courses=MAX_COUR
 # ---------------------------------------------------------------------------
 # The offline plan (same shape as llm.py output)
 
-def offline_plan(dream, year, credits=None, catalog=None):
+def offline_plan(dream, year, credits=None, language="any", catalog=None):
     catalog = catalog or load_catalog()
-    courses = catalog["courses"]
+    courses = [c for c in catalog["courses"] if language_ok(c, language)]
     by_id = {c["id"]: c for c in courses}
     concepts, _raw = expand_dream(dream)
     scores = score_courses(dream, courses)

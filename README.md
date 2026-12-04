@@ -19,15 +19,19 @@ to "after graduation". Tutor time is scarce and study plans (HOPS) are
 bureaucratic documents, not conversations.
 
 Golden Path makes the dream itself the input. The student writes one honest
-paragraph in plain language (Finnish or English), and the app:
+paragraph in plain language — Finnish or English, the LLM engine handles both — and the app:
 
 1. **Extracts goals** from the text — what this person actually wants to become.
 2. **Maps them onto real courses** and shows which Metropolia programs fit best.
-3. **Builds a chronological study plan** that respects prerequisites and
+3. **Respects the language you can study in** — pick "English only" and the
+   plan is built exclusively from English-taught courses. If a course that
+   fits your dream is excluded because of its teaching language, Golden Path
+   says so in the gaps instead of hiding it.
+4. **Builds a chronological study plan** that respects prerequisites and
    semester caps, with a reason and a "why now" for every course.
-4. **Names its blind spots** — skills the dream needs that the catalog lacks
+5. **Names its blind spots** — skills the dream needs that the catalog lacks
    (honesty over flattery), plus realistic career paths.
-5. **Hands over an enrollment kit** — the exact course codes to take to Peppi,
+6. **Hands over an enrollment kit** — the exact course codes to take to Peppi,
    an `.ics` calendar and the plan as JSON.
 
 ![Dream input](docs/screenshots/01-dream.png)
@@ -46,7 +50,7 @@ flowchart TD
     C -. "slow / failed / sloppy output" .-> D
 ```
 
-Three deliberate design decisions:
+Four deliberate design decisions:
 
 - **The LLM can recommend, but it cannot invent.** The prompt only offers
   course ids that exist in `data/courses.json`, and every model answer is
@@ -59,6 +63,10 @@ Three deliberate design decisions:
 - **Two engines cross-check.** Even when the LLM picks the courses, the
   offline TF-IDF engine scores each pick — that is where the visible
   "match %" comes from.
+- **Filters are upstream of the model.** The teaching-language preference
+  removes ineligible courses *before* the LLM ever sees the catalog, so it
+  cannot recommend a course the student cannot attend — and when a
+  well-matching course was filtered out, the app names it in the gaps.
 
 ![Golden path results](docs/screenshots/02-golden-path.png)
 
@@ -92,8 +100,10 @@ great for screenshots and sharing; the interactive version is the front page.
 `data/courses.json` is a **sample snapshot**: 35 courses across Information
 Technology, Business Informatics, Health Technology and interdisciplinary
 studies, modelled on Metropolia's public curricula — *not* an official Peppi
-export. It is data, not code: swap in a real course feed and the app keeps
-working unchanged. The UI says so honestly on every plan.
+export. Each course carries a `language` field (`en`, `fi` or `fi+en`) for
+the teaching-language filter. The catalog is data, not code: swap in a real
+course feed and the app keeps working unchanged. The UI says so honestly on
+every plan.
 
 ![Enrollment kit](docs/screenshots/03-enrollment-kit.png)
 

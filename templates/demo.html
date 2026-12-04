@@ -37,11 +37,10 @@
       <div class="path">
         {% for sem in plan.semesters %}
         <div class="segment">
-          <div class="node"><span class="dot"></span>
-            <div class="node-info">
-              <h3>{{ sem.period }}</h3>
-              {% if sem.focus %}<p class="focus">{{ sem.focus }}</p>{% endif %}
-            </div>
+          <span class="dot"></span>
+          <div class="node-info">
+            <h3>{{ sem.period }}</h3>
+            {% if sem.focus %}<p class="focus">{{ sem.focus }}</p>{% endif %}
           </div>
           <div class="cards">
             {% for cid in sem.courses %}
@@ -115,7 +114,8 @@
     <p class="engine-note">
       Planned with <strong>{{ plan.model if plan.engine == 'llm' else 'the offline matching engine' }}</strong>
       in {{ (plan.elapsed_ms / 1000)|round(1) }} s
-      · catalog: {{ plan.catalog_size }} courses (sample snapshot)
+      · {{ plan.input.language_label }}
+      · catalog: {{ plan.eligible_size }}/{{ plan.catalog_size }} courses (sample snapshot)
     </p>
   </section>
 </main>

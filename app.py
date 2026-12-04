@@ -64,8 +64,8 @@ DEMO_YEAR = 2
 # ---------------------------------------------------------------------------
 # Pipeline
 
-def _validate_llm_plan(raw, year, dream):
-    """Ground the LLM output in the catalog. Returns entries or None.
+def _validate_llm_plan(raw, year, eligible_by_id):
+    """Ground the LLM output in the eligible catalog. Returns entries or None.
 
     Unknown course ids are dropped (the model cannot invent studies that do
     not exist); the remaining ids are deduplicated, capped, given real
@@ -75,14 +75,14 @@ def _validate_llm_plan(raw, year, dream):
     entries = []
     for item in raw.get("courses", []):
         cid = str(item.get("id", "")).strip()
-        if cid not in COURSES_BY_ID or cid in seen:
+        if cid not in eligible_by_id or cid in seen:
             continue
         seen.add(cid)
         priority = item.get("priority")
         if priority not in PRIORITY_ORDER:
             priority = "recommended"
         reason = str(item.get("reason", "")).strip()[:400] or (
-            COURSES_BY_ID[cid]["outcome"]
+            eligible_by_id[cid]["outcome"]
         )
         why_now = str(item.get("why_now", "")).strip()[:300]
         entries.append({
@@ -112,7 +112,7 @@ def _validate_llm_plan(raw, year, dream):
     leftovers = [e["id"] for e in entries if e["id"] not in placed_any]
     if leftovers or not model_semesters:
         fallback_placement = matcher.assign_semesters(
-            [e["id"] for e in entries], year, COURSES_BY_ID
+            [e["id"] for e in entries], year, eligible_by_id
         )
         for cid, sem in fallback_placement.items():
             if cid in leftovers:
@@ -158,11 +158,11 @@ def _validate_llm_plan(raw, year, dream):
     }
 
 
-def _attach_catalog_data(entries, dream, year):
+def _attach_catalog_data(entries, dream, eligible_by_id):
     """Add real catalog metadata + TF-IDF match % to each chosen course."""
     if not entries:
         return []
-    scores = matcher.score_courses(dream, CATALOG["courses"])
+    scores = matcher.score_courses(dream, list(eligible_by_id.values()))
     chosen_scores = [scores.get(e["id"], 0.0) for e in entries]
     smin = min(chosen_scores)
     smax = max(chosen_scores)
@@ -170,7 +170,7 @@ def _attach_catalog_data(entries, dream, year):
 
     out = []
     for entry in entries:
-        course = COURSES_BY_ID[entry["id"]]
+        course = eligible_by_id[entry["id"]]
         pct = 45 + int(round(53 * (scores.get(entry["id"], 0.0) - smin) / span))
         out.append({
             **entry,
@@ -185,8 +185,43 @@ def _attach_catalog_data(entries, dream, year):
     return out
 
 
-def build_plan(dream, year, credits=None):
-    """The full pipeline. Always answers - engine field says who did it."""
+def _excluded_notes(dream, language, eligible_by_id):
+    """When a well-matching course is filtered out by the language
+    preference, say so in the gaps instead of hiding it silently."""
+    if language == "any":
+        return []
+    scores = matcher.score_courses(dream, CATALOG["courses"])
+    excluded = [
+        (cid, score) for cid, score in scores.items()
+        if cid not in eligible_by_id and score >= 0.12
+    ]
+    excluded.sort(key=lambda pair: -pair[1])
+    taught_as = {"fi": "Finnish", "en": "English", "fi+en": "Finnish and English"}
+    notes = []
+    for cid, _score in excluded[:3]:
+        course = COURSES_BY_ID[cid]
+        taught = taught_as.get(course.get("language", "en"), course.get("language"))
+        notes.append(
+            f"{course['name']} would fit your dream, but this sample "
+            f"catalog lists it as taught in {taught} - check Peppi for a "
+            f"group that works for you, or ask your tutor for an alternative."
+        )
+    return notes
+
+
+def build_plan(dream, year, credits=None, language="any"):
+    """The full pipeline. Always answers - engine field says who did it.
+
+    The language preference filters the catalog BEFORE either engine sees
+    it: the LLM can only recommend courses the student can actually attend,
+    and the offline engine scores the same eligible set.
+    """
+    eligible = [
+        c for c in CATALOG["courses"] if matcher.language_ok(c, language)
+    ]
+    eligible_by_id = {c["id"]: c for c in eligible}
+    eligible_catalog = {**CATALOG, "courses": eligible}
+
     result = {
         "engine": "offline",
         "model": None,
@@ -197,8 +232,10 @@ def build_plan(dream, year, credits=None):
 
     if llm.available():
         try:
-            raw, model, llm_ms = llm.llm_plan(dream, year, credits, CATALOG)
-            validated = _validate_llm_plan(raw, year, dream)
+            raw, model, llm_ms = llm.llm_plan(
+                dream, year, credits, eligible_catalog, language=language
+            )
+            validated = _validate_llm_plan(raw, year, eligible_by_id)
             if validated:
                 result.update(validated)
                 result["engine"] = "llm"
@@ -208,19 +245,32 @@ def build_plan(dream, year, credits=None):
             app.logger.warning("LLM engine failed, using offline engine: %s", err)
 
     if result["engine"] == "offline":
-        result.update(matcher.offline_plan(dream, year, credits, CATALOG))
+        result.update(
+            matcher.offline_plan(dream, year, credits, language, CATALOG)
+        )
         result["elapsed_ms"] = int((time.time() - started) * 1000)
 
-    result["courses"] = _attach_catalog_data(result.get("courses", []), dream, year)
-    result["input"] = {"dream": dream, "year": year, "credits": credits}
+    result["courses"] = _attach_catalog_data(
+        result.get("courses", []), dream, eligible_by_id
+    )
+    result["gaps"] = (result.get("gaps", [])
+                      + _excluded_notes(dream, language, eligible_by_id))[:4]
+    result["input"] = {
+        "dream": dream,
+        "year": year,
+        "credits": credits,
+        "language": language,
+        "language_label": LANGUAGE_NOTE[language],
+    }
     result["catalog_size"] = len(CATALOG["courses"])
+    result["eligible_size"] = len(eligible)
     return result
 
 
 def _clean_input(payload):
     dream = str(payload.get("dream", "")).strip()
     if not dream:
-        return None, None, None, "Tell us your dream first - even one sentence works."
+        return None, None, None, None, "Tell us your dream first - even one sentence works."
     if len(dream) > 4000:
         dream = dream[:4000]
     try:
@@ -232,7 +282,10 @@ def _clean_input(payload):
         credits = int(credits) if credits not in (None, "") else None
     except (TypeError, ValueError):
         credits = None
-    return dream, year, credits, None
+    language = str(payload.get("language", "any")).strip().lower()
+    if language not in LANGUAGE_NOTE:
+        language = "any"
+    return dream, year, credits, language, None
 
 
 # ---------------------------------------------------------------------------
@@ -251,10 +304,10 @@ def api_meta():
 @app.post("/api/plan")
 def api_plan():
     payload = request.get_json(silent=True) or {}
-    dream, year, credits, error = _clean_input(payload)
+    dream, year, credits, language, error = _clean_input(payload)
     if error:
         return jsonify({"error": error}), 400
-    return jsonify(build_plan(dream, year, credits))
+    return jsonify(build_plan(dream, year, credits, language))
 
 
 # ---------------------------------------------------------------------------
@@ -262,17 +315,23 @@ def api_plan():
 # one LLM call per page load - and a fresh, different plan every screenshot.
 # A tiny TTL cache keeps shared links and screenshots stable for 10 minutes.
 
+LANGUAGE_NOTE = {
+    "any": "courses in any language",
+    "en": "English-taught courses only",
+    "fi": "Finnish-taught courses only",
+}
+
 DEMO_TTL_SECONDS = 600
-_demo_cache = {}  # (dream, year) -> (expires_at, plan)
+_demo_cache = {}  # (dream, year, language) -> (expires_at, plan)
 
 
-def demo_plan(dream, year):
-    key = (dream, year)
+def demo_plan(dream, year, language):
+    key = (dream, year, language)
     now = time.time()
     hit = _demo_cache.get(key)
     if hit and hit[0] > now:
         return hit[1]
-    plan = build_plan(dream, year)
+    plan = build_plan(dream, year, language=language)
     _demo_cache[key] = (now + DEMO_TTL_SECONDS, plan)
     return plan
 
@@ -283,9 +342,12 @@ def demo():
     dream = request.args.get("dream", DEMO_DREAM)
     year = request.args.get("year", DEMO_YEAR, type=int)
     year = max(1, min(4, year))
+    language = request.args.get("lang", "any")
+    if language not in LANGUAGE_NOTE:
+        language = "any"
     return render_template(
         "demo.html",
-        plan=demo_plan(dream, year),
+        plan=demo_plan(dream, year, language),
         meta=engine_meta(),
     )
 

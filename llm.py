@@ -101,11 +101,22 @@ def catalog_text(catalog):
     return "\n".join(lines)
 
 
-def build_messages(dream, year, credits, catalog):
+def build_messages(dream, year, credits, catalog, language="any"):
     profile = f"Current year of study: {year}"
     if credits:
         profile += f"\nECTS completed so far: {credits}"
+    lang_note = {
+        "any": "The student can study in Finnish or English.",
+        "en": "The student needs ENGLISH-taught courses. The catalog below "
+              "is already filtered to exactly those - plan with what is "
+              "given and never mention courses outside it.",
+        "fi": "The student needs FINNISH-taught courses. The catalog below "
+              "is already filtered to exactly those - plan with what is "
+              "given and never mention courses outside it.",
+    }[language]
     user_prompt = (
+        "STUDENT LANGUAGE:\n"
+        f"{lang_note}\n\n"
         "COURSE CATALOG (the only courses you may recommend):\n"
         f"{catalog_text(catalog)}\n\n"
         f"STUDENT PROFILE:\n{profile}\n\n"
@@ -173,13 +184,13 @@ def extract_json(text):
     raise LLMError("model returned no JSON object")
 
 
-def llm_plan(dream, year, credits, catalog, cfg=None):
+def llm_plan(dream, year, credits, catalog, cfg=None, language="any"):
     """Run the full LLM round-trip. Returns (plan_dict, model_name, ms)."""
     cfg = cfg or config()
     if not cfg["api_key"]:
         raise LLMError("no API key configured")
 
-    messages = build_messages(dream, year, credits, catalog)
+    messages = build_messages(dream, year, credits, catalog, language)
     started = time.time()
     content = _post_chat(cfg, messages, use_json_mode=True)
     plan = extract_json(content)
